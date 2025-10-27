@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: learning-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: learning
+  template:
+    metadata:
+      labels:
+        app: learning
+    spec:
+      containers:
+      - name: learning-app
+        image: online-learning-app:latest
+        ports:
+        - containerPort: 5000
