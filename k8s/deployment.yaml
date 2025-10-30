@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: learning-app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: learning
@@ -13,7 +13,9 @@ spec:
         app: learning
     spec:
       containers:
-      - name: learning-app
-        image: online-learning-app:latest
-        ports:
-        - containerPort: 5000
+        - name: learning-container
+          # IMPORTANT: use 'minikube' registry reference for local images
+          image: online-learning-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
