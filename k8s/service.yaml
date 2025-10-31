@@ -3,7 +3,6 @@ kind: Service
 metadata:
   name: learning-service
 spec:
-  type: NodePort
   selector:
     app: learning
   ports:
@@ -11,3 +10,4 @@ spec:
       port: 5000
       targetPort: 5000
       nodePort: 30007
+  type: NodePort

@@ -1,4 +1,51 @@
-- hosts: localhost
+---
+- name: Deploy Online Learning App to Kubernetes
+  hosts: localhost
+  connection: local
+  become: false
+
   tasks:
-    - name: Apply Kubernetes manifests
+    - name: 🔍 Check if Kubernetes cluster is reachable
+      command: kubectl cluster-info
+      register: cluster_status
+      ignore_errors: true
+
+    - name: 🚫 Fail if Kubernetes is not running
+      fail:
+        msg: "Kubernetes cluster not reachable. Start Minikube with 'minikube start --driver=docker'."
+      when: cluster_status.rc != 0
+
+    - name: ✅ Validate Kubernetes manifests
+      command: kubectl apply --dry-run=client -f ../k8s/
+      register: dryrun_output
+
+    - name: 🧾 Display validation result
+      debug:
+        var: dryrun_output.stdout_lines
+
+    - name: 🚀 Apply Kubernetes manifests (Deployment + Service)
       command: kubectl apply -f ../k8s/
+      register: apply_output
+
+    - name: 📋 Show applied resources
+      debug:
+        var: apply_output.stdout_lines
+
+    - name: ⏳ Wait for deployment rollout to finish
+      command: kubectl rollout status deployment/online-learning-deployment
+      register: rollout_status
+      retries: 5
+      delay: 10
+      until: rollout_status.rc == 0
+
+    - name: 🌐 Get service details
+      command: kubectl get svc online-learning-service -o wide
+      register: service_output
+
+    - name: 📊 Display service details
+      debug:
+        var: service_output.stdout_lines
+
+    - name: 🎉 Deployment completed successfully
+      debug:
+        msg: "✅ Online Learning App deployed successfully!"

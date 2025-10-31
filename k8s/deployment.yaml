@@ -1,7 +1,7 @@
-apiVersion: apps/v1
+﻿apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: learning-app
+  name: online-learning-deployment
 spec:
   replicas: 1
   selector:
@@ -14,7 +14,6 @@ spec:
     spec:
       containers:
         - name: learning-container
-          # IMPORTANT: use 'minikube' registry reference for local images
           image: online-learning-app:latest
           imagePullPolicy: Never
           ports:

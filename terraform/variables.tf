@@ -7,7 +7,7 @@ variable "image_name" {
 variable "container_name" {
   description = "Name of the Docker container to run"
   type        = string
-  default     = "online-learning-container"
+  default     = "Terraform"
 }
 
 variable "internal_port" {
